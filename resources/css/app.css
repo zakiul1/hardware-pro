@@ -1,0 +1,970 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+@theme {
+    --font-sans: 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', 'Hind Siliguri', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+html, body, #app { min-height: 100%; }
+body { overflow-x: hidden; }
+* { box-sizing: border-box; }
+
+@layer components {
+    .input { @apply w-full min-w-0 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-amber-400/20 transition placeholder:text-slate-400 focus:border-amber-300 focus:ring-4 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100; }
+    .select-input { @apply w-full min-w-0 appearance-none rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-amber-400/20 transition placeholder:text-slate-400 focus:border-amber-300 focus:ring-4 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100; }
+    .card { @apply rounded-[1.6rem] border border-slate-200/80 bg-white p-5 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-black/20; }
+    .panel-title { @apply text-xl font-black tracking-tight text-slate-950 dark:text-white; }
+    .premium-header { @apply rounded-[2rem] border border-white/10 bg-gradient-to-r from-zinc-950 via-stone-900 to-amber-900 p-6 text-white shadow-2xl shadow-stone-950/20; }
+    .btn-primary { @apply rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-3 text-sm font-black text-white shadow-lg shadow-amber-950/20 transition hover:scale-[1.01]; }
+    .btn-dark { @apply rounded-2xl bg-slate-950 px-5 py-3 text-sm font-black text-white shadow-lg dark:bg-white dark:text-slate-950; }
+    .btn-soft { @apply rounded-2xl bg-slate-100 px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700; }
+    .table-wrap { @apply w-full overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800; }
+    .data-table { @apply w-full min-w-[760px] text-left text-sm; }
+    .data-th { @apply bg-slate-50 px-3 py-3 text-xs font-black uppercase tracking-wide text-slate-500 dark:bg-slate-800/70 dark:text-slate-400; }
+    .data-td { @apply border-t border-slate-100 px-3 py-3 align-middle dark:border-slate-800; }
+    .form-grid { @apply grid gap-3 sm:grid-cols-2 xl:grid-cols-4; }
+    .quick-row { @apply grid gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-950/50; }
+}
+
+@layer base {
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body, input, select, textarea, button { transition-property: background-color, border-color, color, box-shadow; transition-duration: 180ms; }
+}
+
+
+@layer utilities {
+    .safe-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .premium-header { border-radius: 1.25rem; padding: 1rem; }
+    .card { border-radius: 1.25rem; padding: 1rem; }
+    .btn-primary, .btn-dark, .btn-soft { width: 100%; justify-content: center; }
+    .input, .select-input { padding: 0.75rem 0.875rem; font-size: 0.95rem; }
+    .data-table { min-width: 680px; }
+    h1 { font-size: clamp(1.45rem, 6vw, 2rem); line-height: 1.15; }
+    h2 { font-size: clamp(1.1rem, 4.5vw, 1.45rem); }
+}
+
+@media (max-width: 480px) {
+    .data-table { min-width: 620px; }
+    .table-wrap { border-radius: 1rem; }
+}
+
+@layer components {
+    .mobile-card-list { @apply grid gap-3 md:hidden; }
+    .mobile-data-card { @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900; }
+    .mobile-kv { @apply flex items-start justify-between gap-3 border-t border-slate-100 py-2 text-sm first:border-t-0 dark:border-slate-800; }
+    .mobile-kv span:first-child { @apply text-xs font-black uppercase tracking-wide text-slate-400; }
+    .mobile-kv span:last-child { @apply min-w-0 break-words text-right font-bold text-slate-700 dark:text-slate-100; }
+}
+
+@media (max-width: 768px) {
+    html, body, #app { width: 100%; max-width: 100%; overflow-x: hidden; }
+    main, section, .card, .premium-header, form, .table-wrap, .overflow-x-auto { min-width: 0; max-width: 100%; }
+    .table-wrap, .overflow-x-auto { -webkit-overflow-scrolling: touch; overflow-x: auto; overscroll-behavior-inline: contain; }
+    .data-table, table { white-space: normal; }
+    .data-table th, .data-table td, table th, table td { word-break: break-word; overflow-wrap: anywhere; }
+    .data-table { min-width: 620px; }
+    .data-td, .data-th { padding: 0.65rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .safe-grid { grid-template-columns: 1fr; }
+    .pagination-mobile-safe { display: flex; flex-wrap: wrap; gap: .5rem; }
+}
+
+@media (max-width: 640px) {
+    .desktop-table { display: none; }
+    .mobile-card-list { display: grid; }
+}
+
+@media (min-width: 641px) {
+    .desktop-table { display: block; }
+    .mobile-card-list { display: none; }
+}
+
+/* Phase 7.7.1 ERP mobile table hardening
+   Big ERP pattern: keep the full professional table structure and put the
+   table inside its own horizontal scroll container on narrow screens. This
+   prevents one-letter-per-line broken columns while still allowing all data
+   and actions to be reached by swiping left/right. */
+@layer components {
+    .erp-scroll-hint { @apply mb-2 hidden text-xs font-bold text-slate-500 dark:text-slate-400; }
+}
+
+@media (max-width: 768px) {
+    .table-wrap,
+    .overflow-x-auto {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto !important;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        touch-action: pan-x pan-y;
+    }
+
+    .table-wrap::before,
+    .overflow-x-auto::before {
+        content: '← Swipe / scroll left-right to see full table →';
+        display: block;
+        padding: 0.35rem 0.25rem 0.55rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: rgb(100 116 139);
+    }
+
+    .dark .table-wrap::before,
+    .dark .overflow-x-auto::before { color: rgb(148 163 184); }
+
+    .table-wrap > table,
+    .overflow-x-auto > table,
+    table.data-table {
+        width: max-content !important;
+        min-width: max(760px, 100%) !important;
+        max-width: none !important;
+        table-layout: auto !important;
+        border-collapse: collapse;
+    }
+
+    .table-wrap th,
+    .table-wrap td,
+    .overflow-x-auto th,
+    .overflow-x-auto td,
+    .data-table th,
+    .data-table td {
+        white-space: nowrap !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        vertical-align: middle;
+    }
+
+    .table-wrap th,
+    .overflow-x-auto th,
+    .data-table th {
+        min-width: 86px;
+    }
+
+    .table-wrap td,
+    .overflow-x-auto td,
+    .data-table td {
+        min-width: 96px;
+    }
+
+    .table-wrap td:first-child,
+    .overflow-x-auto td:first-child,
+    .data-table td:first-child {
+        min-width: 180px;
+    }
+
+    .table-wrap td:last-child,
+    .overflow-x-auto td:last-child,
+    .data-table td:last-child {
+        min-width: 130px;
+    }
+
+    .table-wrap .min-w-80,
+    .overflow-x-auto .min-w-80 {
+        min-width: 20rem !important;
+    }
+
+    .table-wrap .flex,
+    .overflow-x-auto .flex {
+        flex-wrap: nowrap;
+    }
+
+    .table-wrap button,
+    .overflow-x-auto button,
+    .table-wrap a,
+    .overflow-x-auto a {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .table-wrap > table,
+    .overflow-x-auto > table,
+    table.data-table {
+        min-width: max(820px, 100%) !important;
+    }
+}
+
+/* Phase 7.7.2 true mobile ERP table fix
+   Phones should not depend on fragile horizontal swiping for daily shop work.
+   Any data table inside .table-wrap is automatically converted into readable
+   mobile cards using the data-label values added by App.jsx. Larger mobile /
+   tablets still keep a real horizontally scrollable table. */
+@media (max-width: 640px) {
+    .table-wrap.erp-table-mobile-ready,
+    .overflow-x-auto.erp-table-mobile-ready {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready::before,
+    .overflow-x-auto.erp-table-mobile-ready::before {
+        content: 'Mobile card view: all columns are shown below each record';
+        display: block;
+        margin: 0 0 .75rem;
+        padding: .55rem .75rem;
+        border-radius: 999px;
+        background: rgb(255 251 235);
+        color: rgb(146 64 14);
+        font-size: .72rem;
+        font-weight: 900;
+        letter-spacing: .01em;
+        text-align: center;
+    }
+
+    .dark .table-wrap.erp-table-mobile-ready::before,
+    .dark .overflow-x-auto.erp-table-mobile-ready::before {
+        background: rgba(120, 53, 15, .26);
+        color: rgb(253 230 138);
+    }
+
+    .table-wrap.erp-table-mobile-ready > table,
+    .overflow-x-auto.erp-table-mobile-ready > table,
+    .table-wrap.erp-table-mobile-ready table.data-table,
+    .overflow-x-auto.erp-table-mobile-ready table.data-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        table-layout: auto !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        white-space: normal !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready thead,
+    .overflow-x-auto.erp-table-mobile-ready thead {
+        display: none !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready tbody,
+    .overflow-x-auto.erp-table-mobile-ready tbody {
+        display: grid !important;
+        width: 100% !important;
+        gap: .85rem !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready tr,
+    .overflow-x-auto.erp-table-mobile-ready tr {
+        display: grid !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 0 !important;
+        overflow: hidden !important;
+        border: 1px solid rgb(226 232 240) !important;
+        border-radius: 1.25rem !important;
+        background: white !important;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, .08) !important;
+    }
+
+    .dark .table-wrap.erp-table-mobile-ready tr,
+    .dark .overflow-x-auto.erp-table-mobile-ready tr {
+        border-color: rgb(30 41 59) !important;
+        background: rgb(15 23 42) !important;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .25) !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready td,
+    .overflow-x-auto.erp-table-mobile-ready td,
+    .table-wrap.erp-table-mobile-ready th,
+    .overflow-x-auto.erp-table-mobile-ready th {
+        display: grid !important;
+        grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: .75rem !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: .72rem .9rem !important;
+        border: 0 !important;
+        border-top: 1px solid rgb(241 245 249) !important;
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: anywhere !important;
+        text-align: right !important;
+        vertical-align: top !important;
+    }
+
+    .dark .table-wrap.erp-table-mobile-ready td,
+    .dark .overflow-x-auto.erp-table-mobile-ready td,
+    .dark .table-wrap.erp-table-mobile-ready th,
+    .dark .overflow-x-auto.erp-table-mobile-ready th {
+        border-top-color: rgb(30 41 59) !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready td:first-child,
+    .overflow-x-auto.erp-table-mobile-ready td:first-child {
+        border-top: 0 !important;
+        background: linear-gradient(135deg, rgb(255 251 235), white) !important;
+        text-align: left !important;
+    }
+
+    .dark .table-wrap.erp-table-mobile-ready td:first-child,
+    .dark .overflow-x-auto.erp-table-mobile-ready td:first-child {
+        background: linear-gradient(135deg, rgba(120, 53, 15, .24), rgb(15 23 42)) !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready td::before,
+    .overflow-x-auto.erp-table-mobile-ready td::before,
+    .table-wrap.erp-table-mobile-ready th::before,
+    .overflow-x-auto.erp-table-mobile-ready th::before {
+        content: attr(data-label);
+        min-width: 0;
+        color: rgb(100 116 139);
+        font-size: .68rem;
+        font-weight: 950;
+        letter-spacing: .055em;
+        text-align: left;
+        text-transform: uppercase;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .dark .table-wrap.erp-table-mobile-ready td::before,
+    .dark .overflow-x-auto.erp-table-mobile-ready td::before,
+    .dark .table-wrap.erp-table-mobile-ready th::before,
+    .dark .overflow-x-auto.erp-table-mobile-ready th::before {
+        color: rgb(148 163 184);
+    }
+
+    .table-wrap.erp-table-mobile-ready td[colspan]::before,
+    .overflow-x-auto.erp-table-mobile-ready td[colspan]::before {
+        content: '';
+        display: none;
+    }
+
+    .table-wrap.erp-table-mobile-ready td[colspan],
+    .overflow-x-auto.erp-table-mobile-ready td[colspan] {
+        display: block !important;
+        text-align: center !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready td > *,
+    .overflow-x-auto.erp-table-mobile-ready td > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready td .flex,
+    .overflow-x-auto.erp-table-mobile-ready td .flex,
+    .table-wrap.erp-table-mobile-ready td > div,
+    .overflow-x-auto.erp-table-mobile-ready td > div {
+        justify-content: flex-end;
+        flex-wrap: wrap !important;
+    }
+
+    .table-wrap.erp-table-mobile-ready td:first-child .flex,
+    .overflow-x-auto.erp-table-mobile-ready td:first-child .flex,
+    .table-wrap.erp-table-mobile-ready td:first-child > div,
+    .overflow-x-auto.erp-table-mobile-ready td:first-child > div {
+        justify-content: flex-start;
+    }
+
+    .table-wrap.erp-table-mobile-ready button,
+    .overflow-x-auto.erp-table-mobile-ready button,
+    .table-wrap.erp-table-mobile-ready a,
+    .overflow-x-auto.erp-table-mobile-ready a {
+        width: auto !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+    }
+
+    .rounded-\[1\.5rem\],
+    .rounded-\[2rem\] {
+        border-radius: 1.2rem;
+    }
+
+    section.space-y-6,
+    main > div {
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .table-wrap.erp-table-mobile-ready,
+    .overflow-x-auto.erp-table-mobile-ready {
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+    }
+
+    .table-wrap.erp-table-mobile-ready > table,
+    .overflow-x-auto.erp-table-mobile-ready > table,
+    table.data-table {
+        width: max-content !important;
+        min-width: max(920px, 100%) !important;
+        max-width: none !important;
+    }
+}
+
+
+/* Phase 7.7.3 mobile editing UX
+   On phones, editing an existing record should not require scrolling through
+   the create page/sidebar form. When an edit state is active, the same form is
+   promoted into a focused full-screen mobile sheet. Desktop/tablet keep the
+   normal ERP layout. */
+@media (max-width: 640px) {
+    .mobile-edit-sheet {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 80 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+        margin: 0 !important;
+        padding: .95rem !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: rgb(248 250 252) !important;
+        box-shadow: none !important;
+    }
+
+    .dark .mobile-edit-sheet { background: rgb(2 6 23) !important; }
+
+    .mobile-edit-sheet > h2,
+    .mobile-edit-sheet > .mb-4:first-child,
+    .mobile-edit-sheet .panel-title {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 5 !important;
+        margin: -.95rem -.95rem 1rem !important;
+        padding: .95rem 1rem !important;
+        border-bottom: 1px solid rgb(226 232 240) !important;
+        background: rgba(255, 255, 255, .96) !important;
+        backdrop-filter: blur(12px) !important;
+    }
+
+    .dark .mobile-edit-sheet > h2,
+    .dark .mobile-edit-sheet > .mb-4:first-child,
+    .dark .mobile-edit-sheet .panel-title {
+        border-bottom-color: rgb(30 41 59) !important;
+        background: rgba(15, 23, 42, .96) !important;
+    }
+
+    .mobile-edit-sheet::before {
+        content: 'Edit mode';
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        margin: 0 0 .75rem;
+        padding: .45rem .8rem;
+        border-radius: 999px;
+        background: rgb(255 251 235);
+        color: rgb(146 64 14);
+        font-size: .72rem;
+        font-weight: 950;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    .dark .mobile-edit-sheet::before {
+        background: rgba(120, 53, 15, .35);
+        color: rgb(253 230 138);
+    }
+
+    .mobile-edit-sheet .grid,
+    .mobile-edit-sheet .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .mobile-edit-sheet .input,
+    .mobile-edit-sheet .select-input,
+    .mobile-edit-sheet input,
+    .mobile-edit-sheet select,
+    .mobile-edit-sheet textarea {
+        font-size: 16px !important;
+    }
+
+    .mobile-edit-sheet button {
+        min-height: 44px;
+    }
+
+    .mobile-edit-sheet > form,
+    form.mobile-edit-sheet {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+    }
+
+    form.mobile-edit-sheet .mt-5.flex,
+    .mobile-edit-sheet form > .mt-5.flex,
+    .mobile-edit-sheet form > .flex:last-child {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 4 !important;
+        margin: 1rem -.95rem -.95rem !important;
+        padding: .75rem .95rem max(.75rem, env(safe-area-inset-bottom)) !important;
+        border-top: 1px solid rgb(226 232 240) !important;
+        background: rgba(255, 255, 255, .96) !important;
+        backdrop-filter: blur(12px) !important;
+    }
+
+    .dark form.mobile-edit-sheet .mt-5.flex,
+    .dark .mobile-edit-sheet form > .mt-5.flex,
+    .dark .mobile-edit-sheet form > .flex:last-child {
+        border-top-color: rgb(30 41 59) !important;
+        background: rgba(15, 23, 42, .96) !important;
+    }
+
+    .mobile-edit-sheet .btn-primary,
+    .mobile-edit-sheet .btn-soft,
+    .mobile-edit-sheet > button,
+    .mobile-edit-sheet form > button {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* Phase 7.7.4 mobile ERP table framework
+   Enterprise mobile pattern: real table on desktop/tablet; on phones, static
+   data tables become compact record cards with a clear title, two-column
+   labelled facts, and a full-width action footer. Editable line-item tables
+   keep a real horizontal grid so inputs/selects remain reliable. */
+@media (max-width: 640px) {
+    .table-wrap.erp-table-mobile-ready,
+    .overflow-x-auto.erp-table-mobile-ready {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .table-wrap.erp-table-record-cards,
+    .overflow-x-auto.erp-table-record-cards {
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .table-wrap.erp-table-record-cards::before,
+    .overflow-x-auto.erp-table-record-cards::before {
+        content: 'Mobile ERP card view';
+        display: inline-flex !important;
+        align-items: center;
+        margin: 0 0 .7rem !important;
+        padding: .42rem .72rem !important;
+        border: 1px solid rgb(253 230 138) !important;
+        border-radius: 999px !important;
+        background: rgb(255 251 235) !important;
+        color: rgb(146 64 14) !important;
+        font-size: .7rem !important;
+        font-weight: 950 !important;
+        letter-spacing: .05em !important;
+        text-transform: uppercase !important;
+    }
+
+    .dark .table-wrap.erp-table-record-cards::before,
+    .dark .overflow-x-auto.erp-table-record-cards::before {
+        border-color: rgba(251, 191, 36, .25) !important;
+        background: rgba(120, 53, 15, .28) !important;
+        color: rgb(253 230 138) !important;
+    }
+
+    .table-wrap.erp-table-record-cards > table,
+    .overflow-x-auto.erp-table-record-cards > table,
+    .table-wrap.erp-table-record-cards table.data-table,
+    .overflow-x-auto.erp-table-record-cards table.data-table {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        border: 0 !important;
+        border-collapse: separate !important;
+        white-space: normal !important;
+    }
+
+    .table-wrap.erp-table-record-cards thead,
+    .overflow-x-auto.erp-table-record-cards thead {
+        display: none !important;
+    }
+
+    .table-wrap.erp-table-record-cards tbody,
+    .overflow-x-auto.erp-table-record-cards tbody {
+        display: grid !important;
+        width: 100% !important;
+        gap: .85rem !important;
+    }
+
+    .table-wrap.erp-table-record-cards tr,
+    .overflow-x-auto.erp-table-record-cards tr {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-items: stretch !important;
+        gap: .55rem !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        padding: .8rem !important;
+        border: 1px solid rgb(226 232 240) !important;
+        border-radius: 1.35rem !important;
+        background: linear-gradient(180deg, rgb(255 255 255), rgb(248 250 252)) !important;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, .09) !important;
+    }
+
+    .dark .table-wrap.erp-table-record-cards tr,
+    .dark .overflow-x-auto.erp-table-record-cards tr {
+        border-color: rgb(30 41 59) !important;
+        background: linear-gradient(180deg, rgb(15 23 42), rgb(2 6 23)) !important;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .28) !important;
+    }
+
+    .table-wrap.erp-table-record-cards td,
+    .overflow-x-auto.erp-table-record-cards td,
+    .table-wrap.erp-table-record-cards th,
+    .overflow-x-auto.erp-table-record-cards th {
+        display: flex !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: .25rem !important;
+        padding: .62rem .68rem !important;
+        border: 1px solid rgb(241 245 249) !important;
+        border-radius: 1rem !important;
+        background: rgba(255, 255, 255, .84) !important;
+        color: rgb(15 23 42) !important;
+        text-align: left !important;
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: anywhere !important;
+        vertical-align: top !important;
+    }
+
+    .dark .table-wrap.erp-table-record-cards td,
+    .dark .overflow-x-auto.erp-table-record-cards td,
+    .dark .table-wrap.erp-table-record-cards th,
+    .dark .overflow-x-auto.erp-table-record-cards th {
+        border-color: rgb(30 41 59) !important;
+        background: rgba(15, 23, 42, .74) !important;
+        color: rgb(226 232 240) !important;
+    }
+
+    .table-wrap.erp-table-record-cards td::before,
+    .overflow-x-auto.erp-table-record-cards td::before,
+    .table-wrap.erp-table-record-cards th::before,
+    .overflow-x-auto.erp-table-record-cards th::before {
+        content: attr(data-label) !important;
+        display: block !important;
+        width: 100% !important;
+        color: rgb(100 116 139) !important;
+        font-size: .64rem !important;
+        font-weight: 950 !important;
+        letter-spacing: .065em !important;
+        line-height: 1.1 !important;
+        text-align: left !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
+    }
+
+    .dark .table-wrap.erp-table-record-cards td::before,
+    .dark .overflow-x-auto.erp-table-record-cards td::before,
+    .dark .table-wrap.erp-table-record-cards th::before,
+    .dark .overflow-x-auto.erp-table-record-cards th::before {
+        color: rgb(148 163 184) !important;
+    }
+
+    .table-wrap.erp-table-record-cards td.erp-primary-cell,
+    .overflow-x-auto.erp-table-record-cards td.erp-primary-cell,
+    .table-wrap.erp-table-record-cards td:first-child:not([colspan]),
+    .overflow-x-auto.erp-table-record-cards td:first-child:not([colspan]) {
+        grid-column: 1 / -1 !important;
+        min-height: 0 !important;
+        padding: .85rem .95rem !important;
+        border-color: rgb(253 230 138) !important;
+        background: linear-gradient(135deg, rgb(255 251 235), rgb(255 255 255)) !important;
+        box-shadow: inset 4px 0 0 rgb(245 158 11) !important;
+    }
+
+    .dark .table-wrap.erp-table-record-cards td.erp-primary-cell,
+    .dark .overflow-x-auto.erp-table-record-cards td.erp-primary-cell,
+    .dark .table-wrap.erp-table-record-cards td:first-child:not([colspan]),
+    .dark .overflow-x-auto.erp-table-record-cards td:first-child:not([colspan]) {
+        border-color: rgba(251, 191, 36, .28) !important;
+        background: linear-gradient(135deg, rgba(120, 53, 15, .34), rgb(15 23 42)) !important;
+    }
+
+    .table-wrap.erp-table-record-cards td.erp-primary-cell::before,
+    .overflow-x-auto.erp-table-record-cards td.erp-primary-cell::before,
+    .table-wrap.erp-table-record-cards td:first-child:not([colspan])::before,
+    .overflow-x-auto.erp-table-record-cards td:first-child:not([colspan])::before {
+        color: rgb(146 64 14) !important;
+    }
+
+    .table-wrap.erp-table-record-cards td.erp-action-cell,
+    .overflow-x-auto.erp-table-record-cards td.erp-action-cell,
+    .table-wrap.erp-table-record-cards td:last-child:not([colspan]),
+    .overflow-x-auto.erp-table-record-cards td:last-child:not([colspan]) {
+        grid-column: 1 / -1 !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: .65rem !important;
+        background: rgb(248 250 252) !important;
+    }
+
+    .dark .table-wrap.erp-table-record-cards td.erp-action-cell,
+    .dark .overflow-x-auto.erp-table-record-cards td.erp-action-cell,
+    .dark .table-wrap.erp-table-record-cards td:last-child:not([colspan]),
+    .dark .overflow-x-auto.erp-table-record-cards td:last-child:not([colspan]) {
+        background: rgba(30, 41, 59, .65) !important;
+    }
+
+    .table-wrap.erp-table-record-cards td.erp-action-cell::before,
+    .overflow-x-auto.erp-table-record-cards td.erp-action-cell::before,
+    .table-wrap.erp-table-record-cards td:last-child:not([colspan])::before,
+    .overflow-x-auto.erp-table-record-cards td:last-child:not([colspan])::before {
+        width: auto !important;
+        min-width: 4.4rem !important;
+    }
+
+    .table-wrap.erp-table-record-cards td[colspan],
+    .overflow-x-auto.erp-table-record-cards td[colspan] {
+        grid-column: 1 / -1 !important;
+        display: block !important;
+        text-align: center !important;
+    }
+
+    .table-wrap.erp-table-record-cards td[colspan]::before,
+    .overflow-x-auto.erp-table-record-cards td[colspan]::before {
+        content: '' !important;
+        display: none !important;
+    }
+
+    .table-wrap.erp-table-record-cards td > *,
+    .overflow-x-auto.erp-table-record-cards td > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .table-wrap.erp-table-record-cards td .flex,
+    .overflow-x-auto.erp-table-record-cards td .flex,
+    .table-wrap.erp-table-record-cards td > div,
+    .overflow-x-auto.erp-table-record-cards td > div {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+    }
+
+    .table-wrap.erp-table-record-cards button,
+    .overflow-x-auto.erp-table-record-cards button,
+    .table-wrap.erp-table-record-cards a,
+    .overflow-x-auto.erp-table-record-cards a {
+        min-height: 40px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+    }
+
+    .table-wrap.erp-table-record-cards .rounded-full,
+    .overflow-x-auto.erp-table-record-cards .rounded-full {
+        display: inline-flex !important;
+        align-items: center !important;
+        max-width: 100% !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll,
+    .overflow-x-auto.erp-table-editable-scroll {
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        border-radius: 1rem !important;
+        border: 1px solid rgb(226 232 240) !important;
+        background: white !important;
+        touch-action: pan-x pan-y !important;
+    }
+
+    .dark .table-wrap.erp-table-editable-scroll,
+    .dark .overflow-x-auto.erp-table-editable-scroll {
+        border-color: rgb(30 41 59) !important;
+        background: rgb(15 23 42) !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll::before,
+    .overflow-x-auto.erp-table-editable-scroll::before {
+        content: 'Swipe left-right for editable rows' !important;
+        display: block !important;
+        padding: .45rem .65rem !important;
+        color: rgb(100 116 139) !important;
+        font-size: .72rem !important;
+        font-weight: 900 !important;
+        text-align: center !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll > table,
+    .overflow-x-auto.erp-table-editable-scroll > table,
+    .table-wrap.erp-table-editable-scroll table.data-table,
+    .overflow-x-auto.erp-table-editable-scroll table.data-table {
+        display: table !important;
+        width: max-content !important;
+        min-width: max(820px, 100%) !important;
+        max-width: none !important;
+        table-layout: auto !important;
+        white-space: nowrap !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll thead,
+    .overflow-x-auto.erp-table-editable-scroll thead {
+        display: table-header-group !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll tbody,
+    .overflow-x-auto.erp-table-editable-scroll tbody {
+        display: table-row-group !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll tr,
+    .overflow-x-auto.erp-table-editable-scroll tr {
+        display: table-row !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll td,
+    .table-wrap.erp-table-editable-scroll th,
+    .overflow-x-auto.erp-table-editable-scroll td,
+    .overflow-x-auto.erp-table-editable-scroll th {
+        display: table-cell !important;
+        min-width: 110px !important;
+        width: auto !important;
+        padding: .65rem !important;
+        border-radius: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll td::before,
+    .table-wrap.erp-table-editable-scroll th::before,
+    .overflow-x-auto.erp-table-editable-scroll td::before,
+    .overflow-x-auto.erp-table-editable-scroll th::before {
+        content: '' !important;
+        display: none !important;
+    }
+
+    .table-wrap.erp-table-editable-scroll td:first-child,
+    .overflow-x-auto.erp-table-editable-scroll td:first-child,
+    .table-wrap.erp-table-editable-scroll th:first-child,
+    .overflow-x-auto.erp-table-editable-scroll th:first-child {
+        position: sticky !important;
+        left: 0 !important;
+        z-index: 2 !important;
+        min-width: 15rem !important;
+        background: white !important;
+        box-shadow: 10px 0 18px rgba(15, 23, 42, .08) !important;
+    }
+
+    .dark .table-wrap.erp-table-editable-scroll td:first-child,
+    .dark .overflow-x-auto.erp-table-editable-scroll td:first-child,
+    .dark .table-wrap.erp-table-editable-scroll th:first-child,
+    .dark .overflow-x-auto.erp-table-editable-scroll th:first-child {
+        background: rgb(15 23 42) !important;
+    }
+}
+
+/* Phase 7.7.5 mobile modal/dropdown centering hardening
+   Quick-create popups such as Add Area/Brand/Unit/Supplier now use a true
+   mobile dialog instead of an anchored absolute dropdown. This prevents the
+   form from opening half outside the phone viewport. */
+@layer components {
+    .quick-create-layer {
+        position: absolute;
+        right: 0;
+        top: 3.5rem;
+        z-index: 70;
+    }
+
+    .quick-create-panel {
+        width: min(21rem, calc(100vw - 2rem));
+        border-radius: 1.5rem;
+        border: 1px solid rgb(226 232 240);
+        background: white;
+        padding: 1rem;
+        box-shadow: 0 25px 70px rgba(15, 23, 42, .16);
+    }
+
+    .dark .quick-create-panel {
+        border-color: rgb(30 41 59);
+        background: rgb(15 23 42);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, .45);
+    }
+}
+
+@media (max-width: 640px) {
+    body.quick-create-open { overflow: hidden; }
+
+    .quick-create-layer {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 100 !important;
+        display: grid !important;
+        place-items: center !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        height: 100dvh !important;
+        padding: max(.75rem, env(safe-area-inset-top)) .75rem max(.75rem, env(safe-area-inset-bottom)) !important;
+        background: rgba(2, 6, 23, .62) !important;
+        backdrop-filter: blur(10px) !important;
+    }
+
+    .quick-create-panel {
+        width: min(92vw, 24rem) !important;
+        max-width: 92vw !important;
+        max-height: min(78dvh, 34rem) !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+        margin: 0 auto !important;
+        border-radius: 1.35rem !important;
+        padding: 1rem !important;
+    }
+
+    .quick-create-panel .input,
+    .quick-create-panel input,
+    [data-searchable-select-menu="true"] input,
+    [data-searchable-select-menu="true"] button {
+        font-size: 16px !important;
+    }
+
+    [data-searchable-select-menu="true"] {
+        z-index: 10050 !important;
+        width: calc(100vw - 1.5rem) !important;
+        max-width: 28rem !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translate(-50%, -50%) !important;
+        border-radius: 1.35rem !important;
+    }
+}
